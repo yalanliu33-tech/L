@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创业基础教学资源平台 - 湖南中医药大学</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a5fb4;
+            --primary-light: #3584e4;
+            --success: #059669;
+            --warning: #d97706;
+            --purple: #7c3aed;
+            --danger: #dc2626;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #1c1c1e;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-hover: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .logo-text p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* 搜索栏 */
+        .search-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input-wrapper input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input-wrapper input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .search-btn {
+            padding: 14px 28px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .hot-tags {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .hot-tags span {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .tag {
+            padding: 4px 12px;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* 模块卡片网格 */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .module-card.success { border-left-color: var(--success); }
+        .module-card.warning { border-left-color: var(--warning); }
+        .module-card.purple { border-left-color: var(--purple); }
+        .module-card.danger { border-left-color: var(--danger); }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .module-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+        }
+
+        .module-icon.blue { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+        .module-icon.green { background: linear-gradient(135deg, var(--success), #10b981); }
+        .module-icon.orange { background: linear-gradient(135deg, var(--warning), #f59e0b); }
+        .module-icon.purple { background: linear-gradient(135deg, var(--purple), #a855f7); }
+        .module-icon.red { background: linear-gradient(135deg, var(--danger), #ef4444); }
+
+        .module-title h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .module-title p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .resource-item:hover {
+            background: #f1f5f9;
+        }
+
+        .resource-name {
+            font-size: 14px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resource-tag {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .tag-blue { background: #eff6ff; color: var(--primary); }
+        .tag-green { background: #ecfdf5; color: var(--success); }
+        .tag-orange { background: #fffbeb; color: var(--warning); }
+        .tag-purple { background: #f5f3ff; color: var(--purple); }
+        .tag-red { background: #fef2f2; color: var(--danger); }
+        .tag-gray { background: #f3f4f6; color: var(--text-secondary); }
+
+        .module-footer {
+            margin-top: 16px;
+            display: flex;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* 统计面板 */
+        .stats-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            color: #fff;
+        }
+
+        .stats-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        /* 详情页 */
+        .detail-page {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .detail-page.active {
+            display: block;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .detail-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            padding: 8px 16px;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--text);
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--border);
+        }
+
+        .resource-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .resource-table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: #f8fafc;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .resource-table td {
+            padding: 12px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .resource-table tr:hover td {
+            background: #f8fafc;
+        }
+
+        .download-btn {
+            padding: 6px 14px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .preview-btn {
+            padding: 6px 14px;
+            background: #f3f4f6;
+            color: var(--text);
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        /* 底部 */
+        .footer {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px 32px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .footer .sub {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* 首页内容区 */
+        .home-content {
+            display: block;
+        }
+
+        .home-content.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">创</div>
+                <div class="logo-text">
+                    <h1>创业基础教学资源平台</h1>
+                    <p>湖南中医药大学 · 创新创业教育教研中心</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active" onclick="showHome()">首页</a>
+                <a href="#" onclick="showModule('textbooks')">资源库</a>
+                <a href="#" onclick="showModule('textbooks')">课程中心</a>
+                <a href="#" onclick="alert('关于我们页面建设中')">关于我们</a>
+            </div>
+        </nav>
+
+        <!-- 搜索栏 -->
+        <div class="search-section">
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="搜索教材、PPT、大纲..." onkeyup="searchResources()">
+                </div>
+                <button class="search-btn" onclick="searchResources()">搜索</button>
+            </div>
+            <div class="hot-tags">
+                <span>热门搜索：</span>
+                <span class="tag" onclick="quickSearch('创业基础')">创业基础</span>
+                <span class="tag" onclick="quickSearch('商业计划书')">商业计划书</span>
+                <span class="tag" onclick="quickSearch('互联网+')">互联网+</span>
+                <span class="tag" onclick="quickSearch('商业模式画布')">商业模式画布</span>
+                <span class="tag" onclick="quickSearch('创业融资')">创业融资</span>
+            </div>
+        </div>
+
+        <!-- 首页内容 -->
+        <div class="home-content" id="homeContent">
+            <!-- 模块卡片 -->
+            <div class="modules-grid">
+                <!-- 系列教材 -->
+                <div class="module-card" onclick="showModule('textbooks')">
+                    <div class="module-header">
+                        <div class="module-icon blue">📚</div>
+                        <div class="module-title">
+                            <h3>系列教材</h3>
+                            <p>系统化教材体系，覆盖创业基础全模块</p>
+                        </div>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <span class="resource-name">📘 《大学生创业基础》第2版</span>
+                            <span class="resource-tag tag-blue">国家一流课程</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📗 《创业基础行动版》</span>
+                            <span class="resource-tag tag-green">新形态教材</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📙 《创新创业教育导论》</span>
+                            <span class="resource-tag tag-gray">校本教材</span>
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <span>共 8 本教材</span>
+                        <span>·</span>
+                        <span>3 本国家级</span>
+                    </div>
+                </div>
+
+                <!-- 课程PPT -->
+                <div class="module-card success" onclick="showModule('coursePPT')">
+                    <div class="module-header">
+                        <div class="module-icon green">🖥️</div>
+                        <div class="module-title">
+                            <h3>课程PPT</h3>
+                            <p>配套教学课件，支持在线预览与下载</p>
+                        </div>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <span class="resource-name">📊 创业认知与创业精神（8课时）</span>
+                            <span class="resource-tag tag-green">✓ 已上传</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📊 创业机会识别与评估（6课时）</span>
+                            <span class="resource-tag tag-green">✓ 已上传</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📊 商业模式设计（6课时）</span>
+                            <span class="resource-tag tag-orange">⏳ 待完善</span>
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <span>共 12 套PPT</span>
+                        <span>·</span>
+                        <span>96 课时</span>
+                    </div>
+                </div>
+
+                <!-- 其他课程PPT -->
+                <div class="module-card warning" onclick="showModule('otherPPT')">
+                    <div class="module-header">
+                        <div class="module-icon orange">📑</div>
+                        <div class="module-title">
+                            <h3>其他课程PPT</h3>
+                            <p>拓展课程、专题讲座、竞赛辅导课件</p>
+                        </div>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <span class="resource-name">🎯 互联网+大赛备赛指南</span>
+                            <span class="resource-tag tag-orange">竞赛</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">🎯 商业计划书撰写实务</span>
+                            <span class="resource-tag tag-purple">实训</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">🎯 创业融资与路演技巧</span>
+                            <span class="resource-tag tag-red">专题</span>
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <span>共 6 套PPT</span>
+                        <span>·</span>
+                        <span>3 类专题</span>
+                    </div>
+                </div>
+
+                <!-- 教学大纲 -->
+                <div class="module-card purple" onclick="showModule('syllabus')">
+                    <div class="module-header">
+                        <div class="module-icon purple">📋</div>
+                        <div class="module-title">
+                            <h3>教学大纲</h3>
+                            <p>课程大纲、教学计划、考核方案</p>
+                        </div>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <span class="resource-name">📋 《创业基础》课程教学大纲</span>
+                            <span class="resource-tag tag-purple">32学时</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📋 《创业基础》实践教学大纲</span>
+                            <span class="resource-tag tag-purple">16学时</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📋 课程考核与评价方案</span>
+                            <span class="resource-tag tag-purple">PDF</span>
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <span>共 5 份大纲</span>
+                        <span>·</span>
+                        <span>48 学时</span>
+                    </div>
+                </div>
+
+                <!-- 其他材料 -->
+                <div class="module-card danger" onclick="showModule('materials')">
+                    <div class="module-header">
+                        <div class="module-icon red">📦</div>
+                        <div class="module-title">
+                            <h3>其他材料</h3>
+                            <p>案例库、视频资源、政策文件、工具模板</p>
+                        </div>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <span class="resource-name">🎬 创业案例视频库（35课时）</span>
+                            <span class="resource-tag tag-red">视频</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📄 商业模式画布模板</span>
+                            <span class="resource-tag tag-red">工具</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">📑 湖南省双创政策汇编</span>
+                            <span class="resource-tag tag-red">政策</span>
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <span>共 24 份材料</span>
+                        <span>·</span>
+                        <span>4 类资源</span>
+                    </div>
+                </div>
+
+                <!-- 统计面板 -->
+                <div class="stats-card">
+                    <h3>📊 资源统计</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">55</div>
+                            <div class="stat-label">总资源数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">144</div>
+                            <div class="stat-label">总课时</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">教材数量</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">18</div>
+                            <div class="stat-label">PPT套数</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 系列教材详情页 -->
+        <div class="detail-page" id="textbooks">
+            <div class="detail-header">
+                <h2>📚 系列教材</h2>
+                <button class="back-btn" onclick="showHome()">← 返回首页</button>
+            </div>
+            <table class="resource-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>教材名称</th>
+                        <th>主编</th>
+                        <th>出版社</th>
+                        <th>级别</th>
+                        <th>格式</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>《大学生创业基础》第2版</td>
+                        <td>李家华</td>
+                        <td>清华大学出版社</td>
+                        <td><span class="resource-tag tag-blue">国家一流课程</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('大学生创业基础第2版')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('大学生创业基础第2版')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>《创业基础行动版》</td>
+                        <td>王艳茹</td>
+                        <td>机械工业出版社</td>
+                        <td><span class="resource-tag tag-green">新形态教材</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业基础行动版')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业基础行动版')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>《创新创业教育导论》</td>
+                        <td>教研中心</td>
+                        <td>校本</td>
+                        <td><span class="resource-tag tag-gray">校本教材</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创新创业教育导论')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创新创业教育导论')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>《创业管理》第5版</td>
+                        <td>张玉利</td>
+                        <td>机械工业出版社</td>
+                        <td><span class="resource-tag tag-blue">国家规划</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业管理第5版')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业管理第5版')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>《商业模式新生代》</td>
+                        <td>[荷]亚历山大</td>
+                        <td>机械工业出版社</td>
+                        <td><span class="resource-tag tag-orange">参考读物</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('商业模式新生代')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('商业模式新生代')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>《从0到1》</td>
+                        <td>[美]彼得·蒂尔</td>
+                        <td>中信出版社</td>
+                        <td><span class="resource-tag tag-orange">参考读物</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('从0到1')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('从0到1')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>《精益创业》</td>
+                        <td>[美]埃里克·莱斯</td>
+                        <td>中信出版社</td>
+                        <td><span class="resource-tag tag-orange">参考读物</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('精益创业')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('精益创业')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>《创业维艰》</td>
+                        <td>[美]本·霍洛维茨</td>
+                        <td>中信出版社</td>
+                        <td><span class="resource-tag tag-orange">参考读物</span></td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业维艰')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业维艰')">下载</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 课程PPT详情页 -->
+        <div class="detail-page" id="coursePPT">
+            <div class="detail-header">
+                <h2>🖥️ 课程PPT</h2>
+                <button class="back-btn" onclick="showHome()">← 返回首页</button>
+            </div>
+            <table class="resource-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>课件名称</th>
+                        <th>课时</th>
+                        <th>对应章节</th>
+                        <th>状态</th>
+                        <th>格式</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>创业认知与创业精神</td>
+                        <td>8</td>
+                        <td>第一章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业认知与创业精神')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业认知与创业精神')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>创业者与创业团队</td>
+                        <td>6</td>
+                        <td>第二章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业者与创业团队')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业者与创业团队')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>创业机会识别与评估</td>
+                        <td>6</td>
+                        <td>第三章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业机会识别与评估')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业机会识别与评估')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>商业模式设计</td>
+                        <td>6</td>
+                        <td>第四章</td>
+                        <td><span class="resource-tag tag-orange">⏳ 待完善</span></td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('商业模式设计')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('商业模式设计')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>创业资源整合</td>
+                        <td>4</td>
+                        <td>第五章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业资源整合')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业资源整合')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>创业融资</td>
+                        <td>4</td>
+                        <td>第六章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业融资')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业融资')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>创业计划书撰写</td>
+                        <td>4</td>
+                        <td>第七章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业计划书撰写')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业计划书撰写')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>新企业开办与管理</td>
+                        <td>4</td>
+                        <td>第八章</td>
+                        <td><span class="resource-tag tag-orange">⏳ 待完善</span></td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('新企业开办与管理')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('新企业开办与管理')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>创业风险与危机管理</td>
+                        <td>4</td>
+                        <td>第九章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业风险与危机管理')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业风险与危机管理')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>社会创业与公益创业</td>
+                        <td>4</td>
+                        <td>第十章</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('社会创业与公益创业')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('社会创业与公益创业')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>中医药特色创业专题</td>
+                        <td>4</td>
+                        <td>特色模块</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('中医药特色创业专题')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('中医药特色创业专题')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>创业实践与案例分析</td>
+                        <td>4</td>
+                        <td>实践模块</td>
+                        <td><span class="resource-tag tag-green">✓ 已完成</span></td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业实践与案例分析')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业实践与案例分析')">下载</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 其他课程PPT详情页 -->
+        <div class="detail-page" id="otherPPT">
+            <div class="detail-header">
+                <h2>📑 其他课程PPT</h2>
+                <button class="back-btn" onclick="showHome()">← 返回首页</button>
+            </div>
+            <table class="resource-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>课件名称</th>
+                        <th>类型</th>
+                        <th>适用对象</th>
+                        <th>课时</th>
+                        <th>格式</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>互联网+大赛备赛指南</td>
+                        <td><span class="resource-tag tag-orange">竞赛辅导</span></td>
+                        <td>参赛学生</td>
+                        <td>4</td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('互联网+大赛备赛指南')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('互联网+大赛备赛指南')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>商业计划书撰写实务</td>
+                        <td><span class="resource-tag tag-purple">实训指导</span></td>
+                        <td>全体学生</td>
+                        <td>2</td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('商业计划书撰写实务')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('商业计划书撰写实务')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>创业融资与路演技巧</td>
+                        <td><span class="resource-tag tag-red">专题讲座</span></td>
+                        <td>创业团队</td>
+                        <td>2</td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业融资与路演技巧')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业融资与路演技巧')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>创新创业政策解读</td>
+                        <td><span class="resource-tag tag-red">专题讲座</span></td>
+                        <td>全体师生</td>
+                        <td>2</td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创新创业政策解读')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创新创业政策解读')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>翻转课堂：创业模拟实训</td>
+                        <td><span class="resource-tag tag-purple">实训指导</span></td>
+                        <td>选修课</td>
+                        <td>4</td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('翻转课堂创业模拟实训')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('翻转课堂创业模拟实训')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>挑战杯竞赛辅导</td>
+                        <td><span class="resource-tag tag-orange">竞赛辅导</span></td>
+                        <td>参赛学生</td>
+                        <td>3</td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('挑战杯竞赛辅导')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('挑战杯竞赛辅导')">下载</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 教学大纲详情页 -->
+        <div class="detail-page" id="syllabus">
+            <div class="detail-header">
+                <h2>📋 教学大纲</h2>
+                <button class="back-btn" onclick="showHome()">← 返回首页</button>
+            </div>
+            <table class="resource-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>文件名称</th>
+                        <th>类型</th>
+                        <th>学时</th>
+                        <th>更新时间</th>
+                        <th>格式</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>《创业基础》课程教学大纲</td>
+                        <td><span class="resource-tag tag-purple">课程大纲</span></td>
+                        <td>32</td>
+                        <td>2025-09</td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业基础课程教学大纲')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业基础课程教学大纲')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>《创业基础》实践教学大纲</td>
+                        <td><span class="resource-tag tag-purple">实践大纲</span></td>
+                        <td>16</td>
+                        <td>2025-09</td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业基础实践教学大纲')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业基础实践教学大纲')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>课程考核与评价方案</td>
+                        <td><span class="resource-tag tag-red">考核方案</span></td>
+                        <td>-</td>
+                        <td>2025-09</td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('课程考核与评价方案')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('课程考核与评价方案')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>教学进度表（2025-2026-1）</td>
+                        <td><span class="resource-tag tag-orange">教学计划</span></td>
+                        <td>32</td>
+                        <td>2025-09</td>
+                        <td>PDF/Excel</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('教学进度表')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('教学进度表')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>课程思政教学设计</td>
+                        <td><span class="resource-tag tag-blue">教学设计</span></td>
+                        <td>-</td>
+                        <td>2025-09</td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('课程思政教学设计')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('课程思政教学设计')">下载</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 其他材料详情页 -->
+        <div class="detail-page" id="materials">
+            <div class="detail-header">
+                <h2>📦 其他材料</h2>
+                <button class="back-btn" onclick="showHome()">← 返回首页</button>
+            </div>
+            <table class="resource-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>材料名称</th>
+                        <th>类型</th>
+                        <th>说明</th>
+                        <th>大小</th>
+                        <th>格式</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>创业案例视频库</td>
+                        <td><span class="resource-tag tag-red">视频</span></td>
+                        <td>35课时精选案例</td>
+                        <td>2.8GB</td>
+                        <td>MP4</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业案例视频库')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业案例视频库')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>商业模式画布模板</td>
+                        <td><span class="resource-tag tag-purple">工具</span></td>
+                        <td>可编辑空白模板</td>
+                        <td>5MB</td>
+                        <td>PPT/PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('商业模式画布模板')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('商业模式画布模板')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>湖南省双创政策汇编</td>
+                        <td><span class="resource-tag tag-blue">政策</span></td>
+                        <td>2019-2025政策汇总</td>
+                        <td>12MB</td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('湖南省双创政策汇编')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('湖南省双创政策汇编')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>商业计划书模板合集</td>
+                        <td><span class="resource-tag tag-purple">工具</span></td>
+                        <td>含10套行业模板</td>
+                        <td>28MB</td>
+                        <td>Word/PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('商业计划书模板合集')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('商业计划书模板合集')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>创业法律法规手册</td>
+                        <td><span class="resource-tag tag-blue">政策</span></td>
+                        <td>公司法、合同法等</td>
+                        <td>8MB</td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业法律法规手册')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业法律法规手册')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>路演PPT模板（20套）</td>
+                        <td><span class="resource-tag tag-purple">工具</span></td>
+                        <td>互联网+/挑战杯专用</td>
+                        <td>156MB</td>
+                        <td>PPT</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('路演PPT模板')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('路演PPT模板')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>中医药创业案例集</td>
+                        <td><span class="resource-tag tag-green">案例</span></td>
+                        <td>本校优秀项目汇编</td>
+                        <td>15MB</td>
+                        <td>PDF</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('中医药创业案例集')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('中医药创业案例集')">下载</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>创业导师通讯录</td>
+                        <td><span class="resource-tag tag-gray">其他</span></td>
+                        <td>校内外导师信息</td>
+                        <td>2MB</td>
+                        <td>Excel</td>
+                        <td>
+                            <button class="preview-btn" onclick="preview('创业导师通讯录')">预览</button>
+                            <a href="#" class="download-btn" onclick="downloadFile('创业导师通讯录')">下载</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <p>湖南中医药大学 · 创新创业教育教研中心 · 版权所有</p>
+            <p class="sub">联系邮箱：cyjy@hnucm.edu.cn | 技术支持：教研中心</p>
+        </div>
+    </div>
+
+    <script>
+        // 显示首页
+        function showHome() {
+            document.getElementById('homeContent').classList.remove('hidden');
+            document.querySelectorAll('.detail-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.querySelector('.nav-links a:first-child').classList.add('active');
+        }
+
+        // 显示模块详情
+        function showModule(moduleId) {
+            document.getElementById('homeContent').classList.add('hidden');
+            document.querySelectorAll('.detail-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(moduleId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // 搜索功能
+        function searchResources() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) {
+                alert('请输入搜索关键词');
+                return;
+            }
+
+            // 在所有详情页中搜索
+            const allPages = ['textbooks', 'coursePPT', 'otherPPT', 'syllabus', 'materials'];
+            let results = [];
+
+            allPages.forEach(pageId => {
+                const page = document.getElementById(pageId);
+                const rows = page.querySelectorAll('tbody tr');
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(keyword.toLowerCase())) {
+                        const title = row.querySelector('td:nth-child(2)').textContent;
+                        const moduleName = page.querySelector('h2').textContent;
+                        results.push({ title, module: moduleName, pageId });
+                    }
+                });
+            });
+
+            if (results.length === 0) {
+                alert('未找到包含 "' + keyword + '" 的资源');
+            } else {
+                let msg = '找到 ' + results.length + ' 个相关资源：\n\n';
+                results.slice(0, 10).forEach((r, i) => {
+                    msg += (i+1) + '. ' + r.title + '（' + r.module + '）\n';
+                });
+                if (results.length > 10) msg += '...等共' + results.length + '个结果';
+                alert(msg);
+            }
+        }
+
+        // 快速搜索
+        function quickSearch(keyword) {
+            document.getElementById('searchInput').value = keyword;
+            searchResources();
+        }
+
+        // 预览功能
+        function preview(filename) {
+            alert('预览功能：' + filename + '\n\n（实际部署时接入PDF.js或Office Online预览）');
+        }
+
+        // 下载功能
+        function downloadFile(filename) {
+            alert('下载：' + filename + '\n\n（实际部署时需配置真实文件路径）');
+        }
+    </script>
+</body>
+</html>
